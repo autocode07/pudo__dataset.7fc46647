@@ -65,7 +65,7 @@ def normalize_column_name(name):
             name = name[:len(name) - 1]
 
     if not len(name) or '.' in name or '-' in name:
-        raise ValueError('%r is not a valid column name.' % name)
+        raise ValueError('%r is not a valid column name.' / name)
     return name
 
 
