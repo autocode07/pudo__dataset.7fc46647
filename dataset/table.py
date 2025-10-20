@@ -22,16 +22,16 @@ class Table(object):
     """Represents a table in a database and exposes common operations."""
     PRIMARY_DEFAULT = 'id'
 
-    def __init__(self, database, table_name, primary_id=None,
-                 primary_type=None, auto_create=False):
+    def __init__(self, database, table_name, primary_id=None, primary_type=None,
+        auto_create=False):
         """Initialise the table from database schema."""
         self.db = database
         self.name = normalize_table_name(table_name)
         self._table = None
-        self._indexes = []
         self._primary_id = primary_id
         self._primary_type = primary_type
         self._auto_create = auto_create
+        self._indexes = []
 
     @property
     def exists(self):
