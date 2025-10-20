@@ -268,16 +268,6 @@ class Table(object):
         types = {normalize_column_name(k): v for (k, v) in types.items()}
         out = {}
         sync_columns = []
-        for name, value in row.items():
-            name = normalize_column_name(name)
-            if ensure and name not in columns:
-                _type = types.get(name)
-                if _type is None:
-                    _type = self.db.types.guess(value)
-                sync_columns.append(Column(name, _type))
-                columns.append(name)
-            if name in columns:
-                out[name] = value
         self._sync_table(sync_columns)
         return out
 
