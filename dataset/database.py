@@ -86,11 +86,6 @@ class Database(object):
             return False
         return len(self.local.tx) > 0
 
-    def _flush_tables(self):
-        """Clear the table metadata after transaction rollbacks."""
-        for table in self._tables.values():
-            table._table = None
-
     def begin(self):
         """Enter a transaction explicitly.
 
@@ -185,24 +180,6 @@ class Database(object):
                                                  primary_id=primary_id,
                                                  primary_type=primary_type,
                                                  auto_create=True)
-            return self._tables.get(table_name)
-
-    def load_table(self, table_name):
-        """Load a table.
-
-        This will fail if the tables does not already exist in the database. If
-        the table exists, its columns will be reflected and are available on
-        the :py:class:`Table <dataset.Table>` object.
-
-        Returns a :py:class:`Table <dataset.Table>` instance.
-        ::
-
-            table = db.load_table('population')
-        """
-        table_name = normalize_table_name(table_name)
-        with self.lock:
-            if table_name not in self._tables:
-                self._tables[table_name] = Table(self, table_name)
             return self._tables.get(table_name)
 
     def get_table(self, table_name, primary_id=None, primary_type=None):
