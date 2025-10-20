@@ -18,7 +18,7 @@ from dataset.util import normalize_table_name, pad_chunk_columns
 log = logging.getLogger(__name__)
 
 
-class Table(object):
+class Table():
     """Represents a table in a database and exposes common operations."""
     PRIMARY_DEFAULT = 'id'
 

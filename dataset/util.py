@@ -12,9 +12,8 @@ class DatasetException(Exception):
 
 
 def convert_row(row_type, row):
-    if row is None:
-        return None
-    return row_type(row.items())
+    """TODO: Implement this function"""
+    pass
 
 
 def iter_result_proxy(rp, step=None):
