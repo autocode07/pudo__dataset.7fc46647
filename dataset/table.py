@@ -427,17 +427,27 @@ class Table(object):
         with self.db.lock:
             if not self.exists:
                 raise DatasetException("Table has not been created yet.")
-
+        
+            # Check if index already exists
+            if self.has_index(columns):
+                return
+        
+            # Validate that all columns exist
             for column in columns:
                 if not self.has_column(column):
-                    return
-
-            if not self.has_index(columns):
-                self._threading_warn()
-                name = name or index_name(self.name, columns)
-                columns = [self.table.c[c] for c in columns]
-                idx = Index(name, *columns, **kw)
-                idx.create(self.db.executable)
+                    raise DatasetException("Column does not exist: %s" % column)
+        
+            # Generate index name if not provided
+            if name is None:
+                name = index_name(self.name, columns)
+        
+            # Create the index
+            column_objects = [self.table.c[col] for col in columns]
+            index = Index(name, *column_objects, **kw)
+            index.create(self.db.executable)
+        
+            # Cache the index for future has_index checks
+            self._indexes.append(set(columns))
 
     def find(self, *_clauses, **kwargs):
         """Perform a simple search on the table.
