@@ -43,8 +43,6 @@ class Table(object):
     @property
     def table(self):
         """Get a reference to the table, which may be reflected or created."""
-        if self._table is None:
-            self._sync_table(())
         return self._table
 
     @property
