@@ -371,20 +371,17 @@ class Table(object):
         ::
             table.drop_column('created_at')
         """
-        if self.db.engine.dialect.name == 'sqlite':
-            raise RuntimeError("SQLite does not support dropping columns.")
         name = normalize_column_name(name)
+    
+        if not self.exists:
+            return
+        
+        if not self.has_column(name):
+            return
+        
         with self.db.lock:
-            if not self.exists or not self.has_column(name):
-                log.debug("Column does not exist: %s", name)
-                return
-
             self._threading_warn()
-            self.db.op.drop_column(
-                self.table.name,
-                name,
-                self.table.schema
-            )
+            self.db.op.drop_column(self.name, name, self.db.schema)
             self._reflect_table()
 
     def drop(self):
